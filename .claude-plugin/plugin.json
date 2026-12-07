@@ -1,0 +1,7 @@
+{
+  "name": "spec-keeper",
+  "version": "0.1.0",
+  "description": "Keeps AI-written code faithful to its spec: three-level definition of done (exists / wired / real effect), a machine-checkable requirement ledger, and real-effect evidence instead of 'tests pass'.",
+  "author": { "name": "sebord" },
+  "skills": "./skills/"
+}

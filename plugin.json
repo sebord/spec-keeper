@@ -1,0 +1,8 @@
+{
+  "name": "spec-keeper",
+  "displayName": "spec-keeper · 方案遵循",
+  "version": "0.1.0",
+  "description": "让 AI 代理写的代码不偏离方案：每个决定带三层做完的定义（存在、接线、效果），用一份可机器检查的台账抓出有壳无实的实现，并要求真实效果的证据。",
+  "repository": "https://github.com/sebord/spec-keeper",
+  "license": "MIT"
+}

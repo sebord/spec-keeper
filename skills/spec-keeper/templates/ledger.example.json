@@ -1,0 +1,31 @@
+{
+  "spec": "docs/speaker-attribution.md",
+  "code_roots": ["src"],
+  "ignore_dirs": ["legacy"],
+  "items": [
+    {
+      "id": "R1",
+      "decision": "每句台词的说话人在写完一场后由模型标注，存进 dialogue_anchors 表",
+      "supersedes": ["R0"],
+      "status": "todo",
+      "done": {
+        "exists": "有 dialogue_anchors 表和写入函数 writeDialogueAnchors",
+        "wired": "写完一场后调用 writeDialogueAnchors；播放台词时从表里读说话人",
+        "effect": "真实写完一场三人对话后，表里每句台词都有说话人；抽 20 句人工核对，错的不超过 2 句"
+      },
+      "checks": [
+        { "kind": "table_has_writer", "table": "dialogue_anchors" },
+        { "kind": "table_has_reader", "table": "dialogue_anchors" },
+        { "kind": "symbol_has_caller", "symbol": "writeDialogueAnchors" },
+        { "kind": "absent", "pattern": "guessSpeakerByRegex", "why": "旧的正则猜测必须删掉，不能两套并存" },
+        { "kind": "command", "run": "node scripts/eval-speakers.mjs --min-accuracy 0.9", "expect_exit": 0 },
+        { "kind": "manual", "what": "听 5 句不同人物的台词，声音和人物对得上", "evidence": "" }
+      ]
+    },
+    {
+      "id": "R0",
+      "decision": "前端用正则在引号附近找人名来猜说话人",
+      "status": "dropped"
+    }
+  ]
+}
